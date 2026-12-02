@@ -6,7 +6,8 @@ const contentSecurityPolicy = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  // Offer product images (Lidl / Kaufland / Penny — unofficial public CDNs)
+  "img-src 'self' data: blob: https://www.lidl.de https://imgproxy.leaflets.schwarz https://assets.leaflets.schwarz https://kaufland.media.schwarz https://filiale.kaufland.de https://media.kaufland.com https://cdn.penny.de",
   "font-src 'self'",
   "connect-src 'self'",
   "worker-src 'self'",

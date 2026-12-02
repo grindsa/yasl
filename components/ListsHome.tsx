@@ -47,7 +47,14 @@ function LogoutIcon({ className }: { className?: string }) {
   );
 }
 
-export function ListsHome({ groupName }: { groupName: string }) {
+export function ListsHome({
+  groupName,
+  embedded = false,
+}: {
+  groupName: string;
+  /** When true, skip outer `<main>` and auth chrome (parent HomeApp provides them). */
+  embedded?: boolean;
+}) {
   const router = useRouter();
   const [lists, setLists] = useState<ListSummary[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -115,25 +122,27 @@ export function ListsHome({ groupName }: { groupName: string }) {
     }
   }
 
-  return (
-    <main className="mx-auto flex w-full max-w-lg flex-1 flex-col px-5 py-6">
+  const body = (
+    <>
       <header className="mb-6 flex items-start justify-between gap-4">
         <div>
           <h1 className="text-xl font-semibold">Meine Einkaufszettel</h1>
           <p className="mt-1 text-sm text-muted">Gruppe {groupName}</p>
         </div>
-        <div className="flex items-center gap-2">
-          <ThemeToggle />
-          <button
-            type="button"
-            onClick={() => void logout()}
-            className="rounded-lg p-2 text-muted transition hover:bg-surface hover:text-foreground"
-            aria-label="Abmelden"
-            title="Abmelden"
-          >
-            <LogoutIcon className="h-5 w-5" />
-          </button>
-        </div>
+        {embedded ? null : (
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <button
+              type="button"
+              onClick={() => void logout()}
+              className="rounded-lg p-2 text-muted transition hover:bg-surface hover:text-foreground"
+              aria-label="Abmelden"
+              title="Abmelden"
+            >
+              <LogoutIcon className="h-5 w-5" />
+            </button>
+          </div>
+        )}
       </header>
 
       {error ? (
@@ -199,6 +208,14 @@ export function ListsHome({ groupName }: { groupName: string }) {
           Neue Liste
         </button>
       </form>
+    </>
+  );
+
+  if (embedded) return body;
+
+  return (
+    <main className="mx-auto flex w-full max-w-lg flex-1 flex-col px-5 py-6">
+      {body}
     </main>
   );
 }

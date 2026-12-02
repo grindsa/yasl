@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import { getSessionGroup, isAuthenticated } from "@/lib/auth";
 import { LoginForm } from "@/components/LoginForm";
-import { ListsHome } from "@/components/ListsHome";
+import { HomeApp } from "@/components/HomeApp";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 async function HomeContent() {
@@ -12,7 +12,7 @@ async function HomeContent() {
     return <LoginForm />;
   }
   const session = await getSessionGroup();
-  return <ListsHome groupName={session?.groupName ?? "Gruppe"} />;
+  return <HomeApp groupName={session?.groupName ?? "Gruppe"} />;
 }
 
 function HomeFallback() {
