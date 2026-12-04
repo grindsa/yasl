@@ -58,8 +58,8 @@ export function HomeApp({ groupName }: { groupName: string }) {
   }
 
   return (
-    <main className="mx-auto flex w-full max-w-lg flex-1 flex-col px-5 py-6">
-      <div className="mb-5 flex items-end justify-between gap-3 border-b border-hairline">
+    <main className="mx-auto flex w-full max-w-lg flex-1 flex-col px-5 pb-6 pt-6">
+      <div className="sticky top-0 z-30 -mx-5 mb-5 flex items-end justify-between gap-3 border-b border-hairline bg-background/95 px-5 pt-[max(0.25rem,env(safe-area-inset-top,0px))] backdrop-blur-md">
         <HomeTabs tab={ready ? tab : "lists"} onChange={changeTab} />
         <div className="mb-1.5 flex shrink-0 items-center gap-1">
           <ThemeToggle />

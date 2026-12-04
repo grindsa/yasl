@@ -111,11 +111,21 @@ function mapProducts(
   validTo: string | null,
 ): OfferItem[] {
   const out: OfferItem[] = [];
+  const seenProductIds = new Set<string>();
   for (const [key, p] of Object.entries(products)) {
     const title = typeof p.title === "string" ? p.title.trim() : "";
     if (!title) continue;
+    // Flyer entries can repeat the same productId under different keys.
+    const productId =
+      typeof p.productId === "string" && p.productId.trim()
+        ? p.productId.trim()
+        : null;
+    if (productId) {
+      if (seenProductIds.has(productId)) continue;
+      seenProductIds.add(productId);
+    }
     out.push({
-      id: `lidl:${p.productId ?? key}`,
+      id: `lidl:${productId ?? key}`,
       chain: "lidl",
       title,
       price: formatEuroPrice(p.price),
@@ -131,7 +141,7 @@ function mapProducts(
 
 export async function fetchLidlOffers(): Promise<ChainFetchResult> {
   try {
-    const offers = await cachedFetch("lidl:national", async () => {
+    const offers = await cachedFetch("lidl:national:v2", async () => {
       const meta = await pickNationalFlyer();
       const url =
         `https://endpoints.leaflets.schwarz/v4/flyer` +

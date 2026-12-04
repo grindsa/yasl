@@ -61,6 +61,14 @@ export async function fetchOffers(
   const sources = results.map((r) => sourceFrom(r.chain, r));
   let offers = results.flatMap((r) => r.offers);
 
+  // Guard React list keys / accidental upstream duplicates.
+  const seenIds = new Set<string>();
+  offers = offers.filter((o) => {
+    if (seenIds.has(o.id)) return false;
+    seenIds.add(o.id);
+    return true;
+  });
+
   const q = params.q?.trim() ?? "";
   if (q) {
     offers = offers.filter((o) =>
